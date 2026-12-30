@@ -24,7 +24,7 @@ public abstract class PlayerInfoMixin {
         if (!FocusMode.enabled || client.player == null
                 || getProfile().id().equals(client.player.getUUID())) return;
         cir.setReturnValue(PlayerSkin.insecure(
-            new ClientAsset.ResourceTexture(Identifier.withDefaultNamespace("entity/player/wide/steve")),
+            new ClientAsset.ResourceTexture(Identifier.fromNamespaceAndPath("focusmode", "skin")),
             null, null, PlayerModelType.WIDE));
     }
 }
