@@ -44,6 +44,15 @@ public class FocusMode implements ClientModInitializer {
             return;
         }
         boolean changed = false;
+        // Duel servers may hide opponents from the tab list, so check nearby players too
+        if (client.level != null) {
+            for (var other : client.level.players()) {
+                String n = other.getGameProfile().name();
+                if (other != client.player && n.matches("[A-Za-z0-9_]{3,16}")) {
+                    changed |= names.add(n);
+                }
+            }
+        }
         for (PlayerInfo info : client.getConnection().getOnlinePlayers()) {
             String name = info.getProfile().name();
             boolean self = info.getProfile().id().equals(client.player.getUUID());
